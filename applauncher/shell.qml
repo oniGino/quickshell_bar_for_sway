@@ -22,6 +22,11 @@ ShellRoot {
     property string query: ""
     property int selectedIndex: 0
 
+    SystemPalette {
+        id: sysPalette
+        colorGroup: SystemPalette.Active
+    }
+
     function matchesQuery(entry, q) {
         const needle = q.trim().toLowerCase();
         if (needle.length === 0) return true;
@@ -132,8 +137,8 @@ ShellRoot {
             x: root.computedX(parent.width, width)
             y: root.computedY(parent.height, height)
             radius: 14
-            color: "#18181b"
-            border.color: "#27272a"
+            color: sysPalette.window
+            border.color: sysPalette.mid
             border.width: 1
 
             // Absorb clicks inside the menu card so they don't trigger Qt.quit()
@@ -151,15 +156,17 @@ ShellRoot {
                     id: searchField
                     Layout.fillWidth: true
                     placeholderText: "Search applications..."
-                    color: "#f4f4f5"
-                    placeholderTextColor: "#71717a"
+                    color: sysPalette.text
+                    placeholderTextColor: sysPalette.placeholderText
+                    selectedTextColor: sysPalette.highlightedText
+                    selectionColor: sysPalette.highlight
                     font.pixelSize: 15
                     selectByMouse: true
 
                     background: Rectangle {
                         radius: 8
-                        color: "#27272a"
-                        border.color: searchField.activeFocus ? "#6366f1" : "#3f3f46"
+                        color: sysPalette.base
+                        border.color: searchField.activeFocus ? sysPalette.highlight : sysPalette.mid
                         border.width: 1
                     }
 
@@ -207,7 +214,7 @@ ShellRoot {
                         width: resultsList.width
                         height: 46
                         radius: 8
-                        color: isSelected ? "#27272a" : "transparent"
+                        color: isSelected ? sysPalette.highlight : "transparent"
 
                         RowLayout {
                             anchors.fill: parent
@@ -235,7 +242,7 @@ ShellRoot {
                                     Text {
                                         Layout.fillWidth: true
                                         text: rowItem.modelData.name
-                                        color: "#f4f4f5"
+                                        color: rowItem.isSelected ? sysPalette.highlightedText : sysPalette.windowText
                                         font.pixelSize: 14
                                         font.bold: rowItem.isSelected
                                         elide: Text.ElideRight
@@ -244,7 +251,8 @@ ShellRoot {
                                     Text {
                                         visible: Boolean(rowItem.modelData.runInTerminal)
                                         text: root.terminal
-                                        color: "#a1a1aa"
+                                        color: rowItem.isSelected ? sysPalette.highlightedText : sysPalette.windowText
+                                        opacity: rowItem.isSelected ? 0.85 : 0.65
                                         font.pixelSize: 11
                                     }
                                 }
@@ -253,7 +261,8 @@ ShellRoot {
                                     Layout.fillWidth: true
                                     visible: (rowItem.modelData.genericName || rowItem.modelData.comment || "").length > 0
                                     text: rowItem.modelData.genericName || rowItem.modelData.comment || ""
-                                    color: "#a1a1aa"
+                                    color: rowItem.isSelected ? sysPalette.highlightedText : sysPalette.windowText
+                                    opacity: rowItem.isSelected ? 0.85 : 0.7
                                     font.pixelSize: 11
                                     elide: Text.ElideRight
                                 }
