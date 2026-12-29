@@ -14,10 +14,10 @@ This is my first attempt at QML, feel free to comment or leave feedback.
 * Brightness built for `acpilight`
 * WM Workspaces built for SwayWM
 * Audio built for Pipewire
-* App Launcher just calls `wofi` 
+* App Launcher just calls `applauncher` 
 
 ## Example
 
 ![ExampleImage](example.png)
 - Waybar on Top
-- Quickshell on Breeze Dark Platform Theme
+- Quickshell on Breeze Dark Platform Theme w/Sweet Colors on Bottom
