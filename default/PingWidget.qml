@@ -151,7 +151,7 @@ Item {
                     Layout.fillWidth: true
                     text: "Network Ping"
                     color: Theme.textColor
-                    font.pixelSize: Theme.tooltipTitleFontSize
+                    font.pixelSize: Theme.defaultFontSize
                     font.bold: true
                 }
 

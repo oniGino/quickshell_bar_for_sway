@@ -111,7 +111,7 @@ Rectangle {
             verticalAlignment: Text.AlignVCenter
             text: activeWindowBox.windowTitle
             color: Theme.textColor
-            font.pixelSize: Theme.activeWindowFontSize
+            font.pixelSize: Theme.defaultFontSize
             elide: Text.ElideRight
         }
     }

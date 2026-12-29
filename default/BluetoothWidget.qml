@@ -133,7 +133,7 @@ Item {
             Text {
                 text: root.statusLabel
                 color: root.btEnabled ? Theme.textColor : Theme.mutedTextColor
-                font.pixelSize: Theme.clockFontSize
+                font.pixelSize: Theme.defaultFontSize
                 elide: Text.ElideRight
             }
         }
@@ -195,7 +195,7 @@ Item {
                     Layout.fillWidth: true
                     text: "Bluetooth"
                     color: Theme.textColor
-                    font.pixelSize: Theme.tooltipTitleFontSize
+                    font.pixelSize: Theme.defaultFontSize
                     font.bold: true
                 }
 

@@ -196,7 +196,7 @@ Item {
             Text {
                 text: root.compactLabel
                 color: Theme.textColor
-                font.pixelSize: Theme.clockFontSize
+                font.pixelSize: Theme.defaultFontSize
             }
         }
 
@@ -257,7 +257,7 @@ Item {
                     Layout.fillWidth: true
                     text: "Processor"
                     color: Theme.textColor
-                    font.pixelSize: Theme.tooltipTitleFontSize
+                    font.pixelSize: Theme.defaultFontSize
                     font.bold: true
                 }
 

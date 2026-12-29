@@ -120,7 +120,7 @@ Item {
             Text {
                 text: root.compactLabel
                 color: root.sinkMuted ? Theme.mutedTextColor : Theme.textColor
-                font.pixelSize: Theme.clockFontSize
+                font.pixelSize: Theme.defaultFontSize
                 elide: Text.ElideRight
             }
         }
@@ -191,7 +191,7 @@ Item {
                     Layout.fillWidth: true
                     text: "PipeWire Audio"
                     color: Theme.textColor
-                    font.pixelSize: Theme.tooltipTitleFontSize
+                    font.pixelSize: Theme.defaultFontSize
                     font.bold: true
                 }
 

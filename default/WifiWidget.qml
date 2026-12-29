@@ -238,7 +238,7 @@ Item {
                 id: wifiLabel
                 text: root.compactLabel
                 color: root.isConnected ? Theme.textColor : Theme.mutedTextColor
-                font.pixelSize: Theme.clockFontSize
+                font.pixelSize: Theme.defaultFontSize
                 elide: Text.ElideRight
             }
         }
@@ -303,7 +303,7 @@ Item {
                     Layout.fillWidth: true
                     text: root.statusLabel
                     color: Theme.textColor
-                    font.pixelSize: Theme.tooltipTitleFontSize
+                    font.pixelSize: Theme.defaultFontSize
                     font.bold: true
                 }
 

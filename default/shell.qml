@@ -20,7 +20,7 @@ PanelWindow {
             leftMargin: Theme.barHorizontalMargin
             rightMargin: Theme.barHorizontalMargin
         }
-        spacing: Theme.sectionSpacing
+        spacing: Theme.widgetSpacing
 
         AppLauncherWidget {
             parentWindow: bar

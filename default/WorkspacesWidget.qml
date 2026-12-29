@@ -167,7 +167,7 @@ Item {
 
                     implicitWidth: Math.max(22, wsLabel.implicitWidth + root.itemHorizontalPadding)
                     implicitHeight: Math.max(18, root.barHeight - Theme.widgetPaddingY * 2 - 4)
-                    radius: Theme.pillRadius
+                    radius: Theme.groupRadius
 
                     color: isUrgentWs
                         ? Theme.urgentWorkspaceBackground
@@ -185,7 +185,7 @@ Item {
                         color: isUrgentWs
                             ? Theme.urgentTextColor
                             : (isActiveWs ? Theme.highlightedTextColor : Theme.textColor)
-                        font.pixelSize: Theme.workspaceFontSize
+                        font.pixelSize: Theme.defaultFontSize
                         font.bold: isActiveWs
                     }
 
@@ -262,7 +262,7 @@ Item {
                     Layout.fillWidth: true
                     text: "Workspace " + root.hoveredWsKey + " (" + root.hoveredWindows.length + ")"
                     color: Theme.textColor
-                    font.pixelSize: Theme.tooltipTitleFontSize
+                    font.pixelSize: Theme.defaultFontSize
                     font.bold: true
                 }
 

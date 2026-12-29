@@ -41,7 +41,7 @@ Item {
         RowLayout {
             id: trayRow
             anchors.centerIn: parent
-            spacing: Theme.traySpacing
+            spacing: Theme.widgetSpacing
 
             Repeater {
                 model: SystemTray.items
@@ -164,7 +164,7 @@ Item {
                     Layout.fillWidth: true
                     text: tooltipWindow.headingText
                     color: Theme.textColor
-                    font.pixelSize: Theme.tooltipTitleFontSize
+                    font.pixelSize: Theme.defaultFontSize
                     font.bold: true
                     wrapMode: Text.WordWrap
                 }
@@ -231,7 +231,7 @@ Item {
 
                         Layout.fillWidth: true
                         implicitHeight: modelData && modelData.isSeparator ? 7 : 26
-                        radius: Theme.menuItemRadius
+                        radius: Theme.groupRadius
                         color: modelData && modelData.isSeparator
                             ? "transparent"
                             : (entryMouse.containsMouse && isEnabled ? Theme.menuHoverBackground : "transparent")
@@ -277,7 +277,7 @@ Item {
                                 return entryMouse.containsMouse ? Theme.highlightedTextColor : Theme.textColor
                             }
                             elide: Text.ElideRight
-                            font.pixelSize: Theme.menuFontSize
+                            font.pixelSize: Theme.defaultFontSize
                         }
                     }
 

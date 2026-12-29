@@ -24,6 +24,6 @@ Rectangle {
         anchors.centerIn: parent
         text: Qt.formatDateTime(systemClock.date, clockFormat)
         color: Theme.textColor
-        font.pixelSize: Theme.clockFontSize
+        font.pixelSize: Theme.defaultFontSize
     }
 }
