@@ -7,7 +7,7 @@ Item {
     id: root
     required property PanelWindow parentWindow
     property real barHeight: Theme.barHeight
-    property var launcherCommand: ["wofi"]
+    property var launcherCommand: ["quickshell", "-p", "applauncher"]
 
     property bool isHovered: false
     property real tooltipLeftMargin: Theme.barHorizontalMargin
@@ -30,7 +30,7 @@ Item {
     implicitWidth: launcherBox.implicitWidth
     implicitHeight: launcherBox.implicitHeight
 
-    function launchWofi() {
+    function launchApp() {
         Quickshell.execDetached(root.launcherCommand)
     }
 
@@ -80,7 +80,7 @@ Item {
             }
 
             onClicked: {
-                root.launchWofi()
+                root.launchApp()
             }
         }
     }
@@ -127,7 +127,7 @@ Item {
 
                 Text {
                     Layout.fillWidth: true
-                    text: "Click to launch wofi"
+                    text: "Click to launch App"
                     color: Theme.textColor
                     font.pixelSize: Theme.tooltipBodyFontSize
                     wrapMode: Text.WordWrap
