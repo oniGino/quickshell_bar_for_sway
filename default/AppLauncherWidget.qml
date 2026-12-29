@@ -7,7 +7,7 @@ Item {
     id: root
     required property PanelWindow parentWindow
     property real barHeight: Theme.barHeight
-    property var launcherCommand: ["quickshell", "-p", "applauncher"]
+    property var launcherCommand: ["quickshell", "-c", "applauncher"]
 
     property bool isHovered: false
     property real tooltipLeftMargin: Theme.barHorizontalMargin
