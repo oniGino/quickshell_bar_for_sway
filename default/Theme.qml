@@ -26,6 +26,8 @@ QtObject {
     readonly property int menuItemRadius: 5
     readonly property int groupBorderWidth: 1
     readonly property int popupBorderWidth: 1
+    readonly property real itemSpacing: 4
+    readonly property real itemHorizontalPadding: 8
 
     readonly property color otherMonitorBorderColor: "#f59e0b"
     readonly property int iconSize: 16
