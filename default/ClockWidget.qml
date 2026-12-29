@@ -3,6 +3,8 @@ import Quickshell
 
 Rectangle {
     id: clockBox
+
+    property string clockFormat: "ddd, dd MMM, hh:mm AP"
     property real barHeight: Theme.barHeight
 
     SystemClock {
@@ -20,7 +22,7 @@ Rectangle {
     Text {
         id: clockText
         anchors.centerIn: parent
-        text: Qt.formatDateTime(systemClock.date, "ddd, dd MMM, hh:mm AP")
+        text: Qt.formatDateTime(systemClock.date, clockFormat)
         color: Theme.textColor
         font.pixelSize: Theme.clockFontSize
     }
