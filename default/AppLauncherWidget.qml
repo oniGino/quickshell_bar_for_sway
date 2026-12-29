@@ -7,7 +7,7 @@ Item {
     id: root
     required property PanelWindow parentWindow
     property real barHeight: Theme.barHeight
-    property var wofiCommand: ["wofi", "--show", "drun"]
+    property var launcherCommand: ["wofi"]
 
     property bool isHovered: false
     property real tooltipLeftMargin: Theme.barHorizontalMargin
@@ -31,7 +31,7 @@ Item {
     implicitHeight: launcherBox.implicitHeight
 
     function launchWofi() {
-        Quickshell.execDetached(root.wofiCommand)
+        Quickshell.execDetached(root.launcherCommand)
     }
 
     Rectangle {

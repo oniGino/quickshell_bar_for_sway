@@ -217,7 +217,7 @@ Item {
             }
 
             onClicked: {
-                Quickshell.execDetached(["kitty", "-e", "btop"])
+                Quickshell.execDetached(["kitty", "btop"])
             }
         }
     }
