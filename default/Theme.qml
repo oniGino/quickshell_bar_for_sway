@@ -32,12 +32,12 @@ QtObject {
     readonly property int tooltipBodyFontSize: 11
 
     // Colors (Qt palette base + shaded container tweaks)
-    readonly property color otherMonitorBorderColor: "#f59e0b"
+    readonly property color otherMonitorBorderColor: palette.accent
     readonly property color barBackground: palette.window
     readonly property color textColor: palette.windowText
     readonly property color mutedTextColor: palette.mid
     readonly property color highlightColor: palette.highlight
-    readonly property color highlightedTextColor: palette.highlightedText
+    readonly property color highlightedTextColor: palette.accent
     readonly property color borderColor: palette.mid
     readonly property color groupBoxBackground: Qt.darker(palette.window, 2.94)
     readonly property color workspaceItemBackground: Qt.darker(palette.window, 1.06)
