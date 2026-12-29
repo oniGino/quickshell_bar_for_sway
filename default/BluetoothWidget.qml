@@ -9,6 +9,8 @@ Item {
     required property PanelWindow parentWindow
     property real barHeight: Theme.barHeight
 
+    property var clickCommand: ["kitty", "bluetui"]
+
     property bool isHovered: false
     property real tooltipLeftMargin: Theme.barHorizontalMargin
 
@@ -154,8 +156,12 @@ Item {
                 root.isHovered = false
             }
 
-            onClicked: {
-                root.togglePower()
+            onClicked: (mouse) => {
+                if (mouse.button === Qt.LeftButton) {
+                    Quickshell.execDetached(root.clickCommand)
+                } else if (mouse.button === Qt.RightButton) {
+                    root.togglePower()
+                }
             }
         }
     }

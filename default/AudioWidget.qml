@@ -9,6 +9,8 @@ Item {
     required property PanelWindow parentWindow
     property real barHeight: Theme.barHeight
 
+    property var clickCommand: ["kitty", "wiremix"]
+
     property bool isHovered: false
     property real tooltipLeftMargin: Theme.barHorizontalMargin
 
@@ -144,9 +146,10 @@ Item {
 
             onClicked: (mouse) => {
                 if (mouse.button === Qt.LeftButton) {
-                    root.toggleSinkMute()
+                    Quickshell.execDetached(root.clickCommand)
                 } else if (mouse.button === Qt.RightButton) {
-                    root.toggleMicMute()
+                    root.toggleSinkMute()
+                    //root.toggleMicMute()
                 }
             }
 
