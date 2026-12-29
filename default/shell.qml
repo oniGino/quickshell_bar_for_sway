@@ -3,84 +3,96 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 
-PanelWindow {
-    id: bar
-    anchors {
-        top: !Theme.barAtBottom
-        bottom: Theme.barAtBottom
-        left: true
-        right: true
-    }
-    implicitHeight: Theme.barHeight
-    color: Theme.barBackground
+Scope {
+    Variants {
+        model: Quickshell.screens
 
-    RowLayout {
-        anchors {
-            fill: parent
-            leftMargin: Theme.barHorizontalMargin
-            rightMargin: Theme.barHorizontalMargin
-        }
-        spacing: Theme.widgetSpacing
+        PanelWindow {
+            id: bar
+            required property var modelData
+            screen: modelData
 
-        AppLauncherWidget {
-            parentWindow: bar
-            barHeight: bar.implicitHeight
-        }
-        
-        WorkspacesWidget {
-            barHeight: bar.implicitHeight
-            onInteractionStarted: trayWidget.closeMenu()
-        }
+            anchors {
+                top: !Theme.barAtBottom
+                bottom: Theme.barAtBottom
+                left: true
+                right: true
+            }
+            implicitHeight: Theme.barHeight
+            color: Theme.barBackground
 
-        ActiveWindowWidget {
-            barHeight: bar.implicitHeight
-            Layout.maximumWidth: 360
-        }
+            RowLayout {
+                anchors {
+                    fill: parent
+                    leftMargin: Theme.barHorizontalMargin
+                    rightMargin: Theme.barHorizontalMargin
+                }
+                spacing: Theme.widgetSpacing
 
-        Item {
-            Layout.fillWidth: true
-        }
-        CpuWidget {
-            parentWindow: bar
-            barHeight: bar.implicitHeight
-        }
-        BrightnessWidget {
-            parentWindow: bar
-            barHeight: bar.implicitHeight
-        }
+                AppLauncherWidget {
+                    parentWindow: bar
+                    barHeight: bar.implicitHeight
+                }
 
-        BluetoothWidget {
-            parentWindow: bar
-            barHeight: bar.implicitHeight
-        }
+                WorkspacesWidget {
+                    barHeight: bar.implicitHeight
+                    onInteractionStarted: trayWidget.closeMenu()
+                    parentWindow: bar
+                }
 
-        WifiWidget {
-            parentWindow: bar
-            barHeight: bar.implicitHeight
-        }
+                ActiveWindowWidget {
+                    barHeight: bar.implicitHeight
+                    Layout.maximumWidth: 360
+                }
 
-        PingWidget {
-            parentWindow: bar
-            barHeight: bar.implicitHeight
-        }
+                Item {
+                    Layout.fillWidth: true
+                }
 
-        AudioWidget {
-            parentWindow: bar
-            barHeight: bar.implicitHeight
-        }
+                CpuWidget {
+                    parentWindow: bar
+                    barHeight: bar.implicitHeight
+                }
 
-        BatteryWidget {
-            parentWindow: bar
-            barHeight: bar.implicitHeight
-        }
+                BrightnessWidget {
+                    parentWindow: bar
+                    barHeight: bar.implicitHeight
+                }
 
-        SystemTrayWidget {
-            id: trayWidget
-            parentWindow: bar
-        }
+                BluetoothWidget {
+                    parentWindow: bar
+                    barHeight: bar.implicitHeight
+                }
 
-        ClockWidget {
-            barHeight: bar.implicitHeight
+                WifiWidget {
+                    parentWindow: bar
+                    barHeight: bar.implicitHeight
+                }
+
+                PingWidget {
+                    parentWindow: bar
+                    barHeight: bar.implicitHeight
+                }
+
+                AudioWidget {
+                    parentWindow: bar
+                    barHeight: bar.implicitHeight
+                }
+
+                BatteryWidget {
+                    parentWindow: bar
+                    barHeight: bar.implicitHeight
+                }
+
+                SystemTrayWidget {
+                    id: trayWidget
+                    parentWindow: bar
+                }
+
+                ClockWidget {
+                    barHeight: bar.implicitHeight
+                }
+            }
         }
     }
 }
