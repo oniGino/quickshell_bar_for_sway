@@ -160,7 +160,8 @@ Item {
         id: audioTooltipWindow
         visible: root.isHovered && root.tooltipDetails.length > 0
         anchors {
-            top: true
+            top: !Theme.barAtBottom
+            bottom: Theme.barAtBottom
             left: true
         }
         margins {
