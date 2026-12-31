@@ -74,6 +74,10 @@ QtObject {
             }
         }
 
+        if (notif.urgency === NotificationUrgency.Low) {
+            return;
+        }
+
         const isCritical = notif.urgency === NotificationUrgency.Critical;
         const urgencyFile = isCritical ? Settings.criticalSoundFile : Settings.defaultSoundFile;
         controller._playThemedFile(urgencyFile);
