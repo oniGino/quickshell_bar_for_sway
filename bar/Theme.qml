@@ -11,7 +11,7 @@ QtObject {
     // Spacing & margins
     readonly property int barHeight: 34
     readonly property int barHorizontalMargin: 12
-    readonly property int widgetSpacing: 10
+    readonly property int widgetSpacing: 8
     readonly property int widgetPaddingX: 10
     readonly property int widgetPaddingY: 4
     readonly property int popupMarginX: 6

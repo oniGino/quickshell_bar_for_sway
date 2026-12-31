@@ -39,6 +39,11 @@ Scope {
                     onInteractionStarted: trayWidget.closeMenu()
                     parentWindow: bar
                 }
+                
+                // MprisWidget {
+                //     barHeight: bar.implicitHeight
+                //     Layout.maximumWidth: 180
+                // }
 
                 ActiveWindowWidget {
                     barHeight: bar.implicitHeight
