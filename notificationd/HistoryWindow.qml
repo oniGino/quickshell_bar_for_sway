@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Widgets
 
 FloatingWindow {
     id: win
@@ -15,7 +16,7 @@ FloatingWindow {
     }
 
     title: "Notification History"
-    implicitWidth: 440
+    implicitWidth: 300
     implicitHeight: 520
     visible: false
 
@@ -59,10 +60,14 @@ FloatingWindow {
                         Layout.fillWidth: true
                     }
 
-                    Button {
-                        text: "Clear"
+                    ToolButton {
+                        icon.source: Quickshell.iconPath("trash-empty-symbolic", "trash-empty")
                         enabled: win.historyModel ? win.historyModel.count > 0 : false
                         onClicked: win.clearRequested()
+                    }
+                    ToolButton {
+                        icon.source: Quickshell.iconPath("window-close-symbolic", "window-close")
+                        onClicked: card.modelData.dismiss()
                     }
                 }
             }
@@ -95,6 +100,19 @@ FloatingWindow {
                             }
                         }
 
+                        IconImage {
+                            visible: source !== ""
+                            source: {
+                                const app = model.appIcon || "";
+                                if (app === "") return "";
+                                return app.startsWith("/") || app.startsWith("file://")
+                                       ? app
+                                       : Quickshell.iconPath(app, true);
+                            }
+                            implicitSize: 40
+                            Layout.alignment: Qt.AlignTop
+                        }
+
                         Label {
                             visible: model.summary !== ""
                             text: model.summary
@@ -103,15 +121,24 @@ FloatingWindow {
                             Layout.fillWidth: true
                         }
 
-                        Label {
-                            visible: model.body !== ""
-                            text: model.body
-                            textFormat: Text.PlainText
-                            wrapMode: Text.Wrap
+                        TextArea {
+                            text: model.body || ""
+                            readOnly: true
+                            selectByMouse: true
+                            wrapMode: TextEdit.Wrap
+                            textFormat: Text.RichText
+                            background: null
                             Layout.fillWidth: true
                         }
 
-                        Label {
+                        Image {
+                            visible: source !== "" 
+                            source: model.image || ""
+                            fillMode: Image.PreserveAspectFit
+                            Layout.alignment: Qt.AlignBottom
+                        }
+
+                        Label { 
                             visible: model.actionsSummary !== ""
                             text: "Actions: " + model.actionsSummary
                             opacity: 0.75

@@ -22,7 +22,8 @@ ShellRoot {
             appName: notif.appName || "Application",
             summary: notif.summary || "",
             body: notif.body || "",
-            iconSource: notif.image || notif.appIcon || "",
+            appIcon: notif.appIcon || "",
+            image: notif.image || "",
             actionsSummary: actionNames.join(" • ")
         });
 

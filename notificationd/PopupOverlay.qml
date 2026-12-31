@@ -97,7 +97,7 @@ PanelWindow {
                             source: {
                                 const img = card.modelData.image || "";
                                 const app = card.modelData.appIcon || "";
-                                if (img !== "") return img;
+                                if (img !== "" && app === "") return img;
                                 if (app === "") return "";
                                 return app.startsWith("/") || app.startsWith("file://")
                                        ? app
@@ -120,20 +120,37 @@ PanelWindow {
                                     Layout.fillWidth: true
                                 }
                                 ToolButton {
-                                    text: "✕"
-                                    implicitWidth: 24
-                                    implicitHeight: 24
+                                    icon.source: Quickshell.iconPath("window-close-symbolic", "window-close")
                                     onClicked: card.modelData.dismiss()
                                 }
                             }
-
-                            Label {
-                                visible: card.modelData.body !== ""
-                                text: card.modelData.body
-                                textFormat: Text.PlainText
-                                wrapMode: Text.Wrap
+                            RowLayout {
                                 Layout.fillWidth: true
+                                spacing: 1
+
+                                Image {
+                                    visible: source !== ""
+                                    source: {
+                                        const img = card.modelData.image || "";
+                                        if (img !== "") return img;
+                                    }
+                                    Layout.maximumWidth: 200
+                                    Layout.maximumHeight: 200
+                                    Layout.preferredWidth: 200
+                                    Layout.preferredHeight: 200
+                                    fillMode: Image.PreserveAspectFit
+                                    Layout.alignment: Qt.AlignBottom
+                                }
+
+                                Label {
+                                    visible: card.modelData.body !== ""
+                                    text: card.modelData.body
+                                    textFormat: Text.RichText
+                                    wrapMode: Text.Wrap
+                                    Layout.fillWidth: true
+                                }
                             }
+                            
                         }
                     }
 
