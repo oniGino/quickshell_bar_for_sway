@@ -31,6 +31,12 @@ FloatingWindow {
         color: Settings.backgroundColor
         focus: true
 
+        Shortcut {
+            sequence: "Escape"
+            enabled: win.visible
+            onActivated: win.visible = false
+        }
+
         Keys.onEscapePressed: (event) => {
             event.accepted = true;
             win.visible = false;
