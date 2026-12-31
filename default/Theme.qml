@@ -43,7 +43,7 @@ QtObject {
     readonly property color workspaceItemBackground: Qt.darker(palette.window, 1.06)
     readonly property color activeWorkspaceBackground: palette.button
     readonly property color hoverWorkspaceBackground: Qt.lighter(palette.window, 1.16)
-    readonly property color urgentWorkspaceBackground: palette.midlight
+    readonly property color urgentWorkspaceBackground: palette.highlight
     readonly property color urgentTextColor: palette.highlightedText
     readonly property color popupBackground: Qt.darker(palette.window, 1.08)
     readonly property color menuHoverBackground: palette.highlight
