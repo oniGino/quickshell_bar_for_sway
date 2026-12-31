@@ -11,8 +11,6 @@ FloatingWindow {
 
     function present() {
         win.visible = true;
-        win.raise();
-        win.requestActivate();
         historyContent.forceActiveFocus();
     }
 
