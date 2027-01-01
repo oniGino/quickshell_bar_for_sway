@@ -105,6 +105,17 @@ PanelWindow {
                             }
                             implicitSize: 40
                             Layout.alignment: Qt.AlignTop
+                            MouseArea {
+                                // anchors.fill: parent
+                                // z: 0
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: {
+                                    popup.activateSource(card.modelData);
+                                    if (!card.modelData.resident) {
+                                        card.modelData.dismiss();
+                                    }
+                                }
+                            }
                         }
 
                         ColumnLayout {
@@ -129,15 +140,12 @@ PanelWindow {
                                 spacing: 1
 
                                 Image {
-                                    visible: source !== ""
-                                    source: {
-                                        const img = card.modelData.image || "";
-                                        if (img !== "") return img;
-                                    }
+                                    visible: source !== "" && source != "image://icon/" + card.modelData.appIcon && card.modelData.appIcon != ""
+                                    source: card.modelData.image
                                     Layout.maximumWidth: 200
                                     Layout.maximumHeight: 200
-                                    Layout.preferredWidth: 200
-                                    Layout.preferredHeight: 200
+                                    // Layout.preferredWidth: 200
+                                    // Layout.preferredHeight: 200
                                     fillMode: Image.PreserveAspectFit
                                     Layout.alignment: Qt.AlignBottom
                                 }
